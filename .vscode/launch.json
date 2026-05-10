@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Active CdM-16 File",
+            "type": "cdm",
+            "request": "launch",
+            "address": "ws://localhost:7001",
+            "target": "cdm16",
+            "architecture": "vonNeumann",
+            "environment": "external",
+            "artifacts": {
+                "image": "${workspaceFolder}${/}build${/}out.img",
+                "debug": "${workspaceFolder}${/}build${/}out.dbg.json"
+            },
+            "preLaunchTask": "Build Active CdM-16"
+        }
+    ]
+}

@@ -1,0 +1,33 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build Active CdM-16",
+            "type": "shell",
+            "command": "powershell",
+            "args": [
+                "-NoProfile",
+                "-ExecutionPolicy",
+                "Bypass",
+                "-Command",
+                "$file='${file}'; $ext='${fileExtname}'.ToLower(); $out='${workspaceFolder}\\build\\out.img'; $dbg='${workspaceFolder}\\build\\out.dbg.json'; $asm='${workspaceFolder}\\build\\active.asm'; New-Item -ItemType Directory -Force -Path '${workspaceFolder}\\build' | Out-Null; if ($ext -eq '.c') { & '${workspaceFolder}\\c2cdm.exe' $file $out; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } } elseif ($ext -eq '.asm') { & cocas -t cdm16 -o $out --debug $dbg $file; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } } else { Write-Error 'Active file must be .c or .asm'; exit 1 }"
+            ],
+            "problemMatcher": []
+        },
+        {
+            "label": "Compile main.asm",
+            "type": "shell",
+            "command": "cocas",
+            "args": [
+                "-t",
+                "cdm16",
+                "-o",
+                "${workspaceFolder}\\build\\out.img",
+                "--debug",
+                "${workspaceFolder}\\build\\out.dbg.json",
+                "${workspaceFolder}\\main.asm"
+            ],
+            "problemMatcher": []
+        }
+    ]
+}
